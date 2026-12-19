@@ -15,10 +15,6 @@ const display = Dela_Gothic_One({
   subsets: ["latin", "vietnamese"],
 });
 
-// Lần đầu vào trang chủ (hoặc có ?welcome trên đường dẫn): hiện màn chào trước khi trang hiện ra.
-// Người đã chọn "Mình là lính mới": section Luật chơi hiện ở đầu trang chủ.
-const WELCOME_SCRIPT = `try{var h=document.documentElement,v=localStorage.getItem("bcl-welcome-seen");if(v==="new")h.classList.add("rules-first");if(location.pathname==="/"&&(location.search.indexOf("welcome")>-1||!v))h.classList.add("show-welcome")}catch(e){}`;
-
 export const metadata: Metadata = {
   title: {
     default: "Bóng chuyền cho Linh",
@@ -30,11 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: script dưới đây có thể thêm class vào <html> trước khi React chạy.
-    <html lang="vi" className={`${body.variable} ${display.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: WELCOME_SCRIPT }} />
-      </head>
+    <html lang="vi" className={`${body.variable} ${display.variable}`}>
       <body>
         <SiteNav />
         {children}

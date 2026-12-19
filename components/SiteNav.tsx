@@ -10,8 +10,8 @@ const links = [
 
 export default function SiteNav() {
   const pathname = usePathname();
-  // Trang chủ: header nằm đè lên nền Hero để hai phần liền một mảng,
-  // và có lời nhắc hướng người mới tới hai mục menu.
+  // Trang chủ: header nằm đè lên nền section đầu để liền một mảng,
+  // và chỉ giữ logo vì Luật chơi đã nằm ngay đầu trang.
   const home = pathname === "/";
   return (
     <nav className={`site-nav${home ? " overlay" : ""}`} aria-label="Menu chính">
@@ -22,31 +22,15 @@ export default function SiteNav() {
         </svg>
         Bóng chuyền cho Linh
       </Link>
-      <div className="nav-right">
-        {home && (
-          <p className="nav-hint" id="nav-hint">
-            <span className="nav-hint-q">Chưa biết bóng chuyền là gì?</span>
-            <span className="nav-hint-go">Bắt đầu tìm hiểu ở đây nhé</span>
-            <svg className="nav-hint-arrow" viewBox="0 0 56 28" aria-hidden="true">
-              <path d="M3 22 C 16 26, 34 22, 46 10" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-              <path d="M37 8 L 47 9 L 45 19" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </p>
-        )}
+      {!home && (
         <div className="links">
-          {links.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={pathname.startsWith(l.href) ? "page" : undefined}
-              aria-describedby={home ? "nav-hint" : undefined}
-              className={home && i === 0 ? "first-step" : undefined}
-            >
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={pathname.startsWith(l.href) ? "page" : undefined}>
               <span>{l.label}</span>
             </Link>
           ))}
         </div>
-      </div>
+      )}
     </nav>
   );
 }

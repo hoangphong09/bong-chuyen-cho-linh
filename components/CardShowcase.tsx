@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 
 // Khuôn chung cho các section dạng thẻ nhân vật (Kỹ năng, Luật chơi).
 // Ảnh nằm trong public/characters/<image>.webp.
@@ -29,9 +29,10 @@ type Props = {
   defaultActive?: string | null;
   heading?: "h1" | "h2";
   className?: string;
+  aside?: ReactNode; // nội dung đặt phía trên dãy thẻ, cột phải
 };
 
-export default function CardShowcase({ id, title, lead, hint, cards, defaultActive = null, heading = "h2", className = "" }: Props) {
+export default function CardShowcase({ id, title, lead, hint, cards, defaultActive = null, heading = "h2", className = "", aside }: Props) {
   const [active, setActive] = useState<string | null>(defaultActive);
   const current = cards.find((c) => c.id === active) ?? null;
   const Heading = heading;
@@ -67,38 +68,41 @@ export default function CardShowcase({ id, title, lead, hint, cards, defaultActi
         </div>
       </div>
 
-      <ul className="char-row" role="list">
-        {cards.map((c, i) => {
-          const on = c.id === active;
-          return (
-            <li
-              key={c.id}
-              className={`char-card${on ? " on" : ""}${active && !on ? " dim" : ""}`}
-              style={{ "--c": c.color, "--a": c.accent, "--i": i } as CSSProperties}
-              onMouseEnter={() => setActive(c.id)}
-            >
-              <button
-                type="button"
-                className="char-hit"
-                aria-pressed={on}
-                aria-label={c.label}
-                onFocus={() => setActive(c.id)}
-                onClick={() => setActive(c.id)}
-              />
-              <span className="char-num" aria-hidden="true">
-                {c.number}
-              </span>
-              <span className="char-figure">
-                <Image className="char-img" src={`/characters/${c.image}.webp`} alt="" fill sizes="(max-width: 700px) 70vw, 30vw" />
-              </span>
-              <span className="char-shine" aria-hidden="true" />
-              <span className="char-plate" aria-hidden="true">
-                <span className="char-skill">{c.label}</span>
-              </span>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="char-stage">
+        {aside}
+        <ul className="char-row" role="list">
+          {cards.map((c, i) => {
+            const on = c.id === active;
+            return (
+              <li
+                key={c.id}
+                className={`char-card${on ? " on" : ""}${active && !on ? " dim" : ""}`}
+                style={{ "--c": c.color, "--a": c.accent, "--i": i } as CSSProperties}
+                onMouseEnter={() => setActive(c.id)}
+              >
+                <button
+                  type="button"
+                  className="char-hit"
+                  aria-pressed={on}
+                  aria-label={c.label}
+                  onFocus={() => setActive(c.id)}
+                  onClick={() => setActive(c.id)}
+                />
+                <span className="char-num" aria-hidden="true">
+                  {c.number}
+                </span>
+                <span className="char-figure">
+                  <Image className="char-img" src={`/characters/${c.image}.webp`} alt="" fill sizes="(max-width: 700px) 70vw, 30vw" />
+                </span>
+                <span className="char-shine" aria-hidden="true" />
+                <span className="char-plate" aria-hidden="true">
+                  <span className="char-skill">{c.label}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

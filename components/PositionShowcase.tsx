@@ -65,7 +65,7 @@ export default function PositionShowcase() {
   const p = { ...ROLES[spot.role], zone: spot.zone, image: spot.image, color: spot.color, id: spot.id };
 
   return (
-    <section className="pos-show" aria-labelledby="pos-title">
+    <section id="cac-vi-tri" className="pos-show" aria-labelledby="pos-title">
       <div className="pos-bg" aria-hidden="true" />
 
       <div className="pos-left">

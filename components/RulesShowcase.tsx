@@ -118,6 +118,19 @@ export default function RulesShowcase({ page = false }: { page?: boolean }) {
       cards={RULES}
       defaultActive="tinh-diem"
       className={page ? "rules-page" : "rules-home"}
+      aside={
+        page ? undefined : (
+          <a className="rules-next" href="#cac-vi-tri">
+            <span className="rules-next-q">Đã hiểu về luật chơi?</span>
+            <span className="rules-next-go">
+              Kéo xuống để khám phá thêm nhé
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9 L12 15 L18 9" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </a>
+        )
+      }
     />
   );
 }
