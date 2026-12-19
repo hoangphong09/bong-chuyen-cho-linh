@@ -378,7 +378,11 @@ p { margin: 0; }
 .char-select {
   position: relative;
   overflow: hidden;
-  padding: 48px var(--pad-x) 40px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 48px var(--pad-x) 48px;
   background: var(--navy);
   color: var(--white);
   isolation: isolate;
@@ -392,8 +396,9 @@ p { margin: 0; }
     repeating-linear-gradient(115deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 22px),
     radial-gradient(120% 90% at 20% 0%, #23409F 0%, var(--navy) 60%);
 }
+.char-side { min-width: 0; }
 .char-title {
-  margin: 0 0 28px;
+  margin: 0;
   max-width: 18ch;
   font-size: clamp(30px, 4.6vw, 56px);
   line-height: 1.25;
@@ -429,7 +434,7 @@ p { margin: 0; }
   from { opacity: 0; transform: translateY(60px); }
   to { opacity: 1; transform: none; }
 }
-.char-card.on { flex-grow: 2.6; }
+.char-card.on { flex-grow: 1.8; }
 .char-card.dim { filter: saturate(.45) brightness(.7); }
 
 .char-hit {
@@ -457,15 +462,22 @@ p { margin: 0; }
 }
 .char-card.on .char-num { opacity: .4; transform: translateX(-12%); }
 
+.char-figure {
+  position: absolute;
+  top: 3%;
+  bottom: 0;
+  left: 50%;
+  aspect-ratio: 0.78;
+  transform: translateX(-50%);
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+  transform-origin: 50% 100%;
+}
+.char-card.on .char-figure { transform: translateX(-50%) scale(1.04); }
 .char-img {
   object-fit: cover;
-  object-position: 50% 4%;
-  transform: scale(1.02);
-  transform-origin: 50% 20%;
-  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+  object-position: 50% 0%;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25));
 }
-.char-card.on .char-img { transform: scale(1.1) translateY(-2%); }
 
 .char-shine {
   position: absolute;
@@ -513,12 +525,23 @@ p { margin: 0; }
   white-space: nowrap;
   transform: skewX(-12deg);
 }
+.char-card.dim .char-skill { font-size: 12px; padding: 2px 8px; }
 .char-card.on .char-name,
 .char-row:not(:hover) .char-card:not(.dim) .char-name { opacity: 1; transform: none; }
 
 .char-info {
   min-height: 150px;
   margin-top: 24px;
+}
+@media (min-width: 1000px) {
+  .char-select {
+    grid-template-columns: minmax(300px, 0.85fr) 2fr;
+    gap: 40px;
+    min-height: min(720px, calc(100vh - 78px));
+  }
+  .char-title { font-size: clamp(32px, 3.4vw, 52px); }
+  .char-info { min-height: 260px; margin-top: 28px; }
+  .char-row { height: clamp(420px, 36vw, 600px); }
 }
 .char-info-inner {
   border-left: 6px solid var(--c);

@@ -79,12 +79,34 @@ export default function CharacterSelect() {
   const [active, setActive] = useState<string | null>(null);
   const current = CHARACTERS.find((c) => c.id === active) ?? null;
 
+  const info = (
+    <div className="char-info" aria-live="polite">
+      {current ? (
+        <div key={current.id} className="char-info-inner" style={{ "--c": current.color } as CSSProperties}>
+          <p className="char-info-kicker">
+            Linh chọn <strong>{current.name}</strong> · {current.team}
+          </p>
+          <p className="char-info-skill">{current.skill}</p>
+          <p className="char-info-desc">{current.desc}</p>
+          <Link className="pill char-cta" href={`/ky-nang#${current.skillSlug}`}>
+            Học {current.skill.toLowerCase()}
+          </Link>
+        </div>
+      ) : (
+        <p className="char-hint">Rê chuột hoặc chạm vào một nhân vật để chọn cách chơi.</p>
+      )}
+    </div>
+  );
+
   return (
     <section className="char-select" aria-labelledby="char-title">
       <div className="char-bg" aria-hidden="true" />
-      <h1 id="char-title" className="char-title">
-        Hôm nay Linh muốn chơi bóng thế nào?
-      </h1>
+      <div className="char-side">
+        <h1 id="char-title" className="char-title">
+          Hôm nay Linh muốn chơi bóng thế nào?
+        </h1>
+        {info}
+      </div>
 
       <ul className="char-row" role="list">
         {CHARACTERS.map((c, i) => {
@@ -107,14 +129,16 @@ export default function CharacterSelect() {
               <span className="char-num" aria-hidden="true">
                 {c.number}
               </span>
-              <Image
-                className="char-img"
-                src={`/characters/${c.id}.webp`}
-                alt=""
-                fill
-                sizes="(max-width: 700px) 45vw, 30vw"
-                priority={i < 3}
-              />
+              <span className="char-figure">
+                <Image
+                  className="char-img"
+                  src={`/characters/${c.id}.webp`}
+                  alt=""
+                  fill
+                  sizes="(max-width: 700px) 70vw, 30vw"
+                  priority={i < 3}
+                />
+              </span>
               <span className="char-shine" aria-hidden="true" />
               <span className="char-plate" aria-hidden="true">
                 <span className="char-name">{c.name}</span>
@@ -125,22 +149,6 @@ export default function CharacterSelect() {
         })}
       </ul>
 
-      <div className="char-info" aria-live="polite">
-        {current ? (
-          <div key={current.id} className="char-info-inner" style={{ "--c": current.color } as CSSProperties}>
-            <p className="char-info-kicker">
-              Linh chọn <strong>{current.name}</strong> · {current.team}
-            </p>
-            <p className="char-info-skill">{current.skill}</p>
-            <p className="char-info-desc">{current.desc}</p>
-            <Link className="pill char-cta" href={`/ky-nang#${current.skillSlug}`}>
-              Học {current.skill.toLowerCase()}
-            </Link>
-          </div>
-        ) : (
-          <p className="char-hint">Rê chuột hoặc chạm vào một nhân vật để chọn cách chơi.</p>
-        )}
-      </div>
     </section>
   );
 }
