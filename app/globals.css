@@ -1036,3 +1036,41 @@ html.rules-first .pos-show { padding-top: 72px; }
 /* Trang /luat-choi: header không đè lên nên dùng khoảng đệm thường */
 .rules-page { padding-top: 56px; }
 .rules-detail-head h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.28; }
+
+/* Lính mới: Luật chơi đã ở đầu trang chủ nên header chỉ giữ logo */
+html.rules-first .site-nav.overlay .nav-right { display: none; }
+
+/* Dấu hiệu cuộn xuống, góc dưới bên phải trang chủ */
+.scroll-hint {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 32px);
+  bottom: clamp(14px, 3vh, 28px);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 14px var(--body);
+  color: var(--navy);
+  background: var(--yellow);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: opacity .35s, transform .35s;
+  animation: hint-in .5s 1.2s cubic-bezier(.2, .8, .2, 1) both;
+}
+.scroll-hint svg { width: 20px; height: 20px; animation: hint-bob 1.4s ease-in-out infinite; }
+.scroll-hint:hover { filter: brightness(1.05); }
+.scroll-hint:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+.scroll-hint.gone { opacity: 0; transform: translateY(16px); pointer-events: none; }
+html.show-welcome .scroll-hint { display: none; }
+@keyframes hint-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes hint-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (max-width: 640px) {
+  .scroll-hint-text { display: none; }
+  .scroll-hint { padding: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint, .scroll-hint svg { animation: none; }
+}

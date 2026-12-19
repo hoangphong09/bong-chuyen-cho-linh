@@ -1,6 +1,7 @@
 import CharacterSelect from "@/components/CharacterSelect";
 import PositionShowcase from "@/components/PositionShowcase";
 import RulesShowcase from "@/components/RulesShowcase";
+import ScrollHint from "@/components/ScrollHint";
 import WelcomeGate from "@/components/WelcomeGate";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <PositionShowcase />
         <CharacterSelect />
       </div>
+      <ScrollHint />
     </div>
   );
 }
