@@ -15,7 +15,6 @@ type Character = {
   desc: string;
   color: string; // màu chính của thẻ
   accent: string; // màu điểm nhấn
-  focus?: string; // vị trí khung ảnh (object-position), mặc định "50% 0%"
 };
 
 const CHARACTERS: Character[] = [
@@ -84,7 +83,6 @@ const CHARACTERS: Character[] = [
     desc: "Quan sát đối phương, đoán trước họ sẽ đánh đi đâu và sắp xếp cả đội đứng đúng chỗ. Chơi bằng cái đầu nhiều hơn sức mạnh.",
     color: "#B8323A",
     accent: "#F2C14E",
-    focus: "50% 22%",
   },
 ];
 
@@ -147,12 +145,10 @@ export default function CharacterSelect() {
                   fill
                   sizes="(max-width: 700px) 70vw, 30vw"
                   priority={i < 3}
-                  style={c.focus ? { objectPosition: c.focus } : undefined}
                 />
               </span>
               <span className="char-shine" aria-hidden="true" />
               <span className="char-plate" aria-hidden="true">
-                <span className="char-name">{c.name}</span>
                 <span className="char-skill">{c.skill}</span>
               </span>
             </li>
