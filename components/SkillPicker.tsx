@@ -1,18 +1,32 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { skills } from "@/lib/data";
 import Video from "./Video";
 
+// Đọc #slug trên đường dẫn, ví dụ /ky-nang#dap-bong, để mở đúng kỹ năng.
+function subscribe(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+
 export default function SkillPicker() {
-  const [i, setI] = useState(1);
+  const hash = useSyncExternalStore(subscribe, () => window.location.hash, () => "");
+  const [picked, setPicked] = useState<number | null>(null);
+  const fromHash = skills.findIndex((k) => `#${k.slug}` === hash);
+  const i = picked ?? (fromHash >= 0 ? fromHash : 1);
   const s = skills[i];
+
+  function pick(n: number) {
+    setPicked(n);
+    window.history.replaceState(window.history.state, "", `#${skills[n].slug}`);
+  }
 
   return (
     <>
       <div className="skill-picker" role="group" aria-label="Chọn kỹ năng">
         {skills.map((k, n) => (
-          <button key={k.name} type="button" aria-pressed={n === i} onClick={() => setI(n)}>
+          <button key={k.name} type="button" aria-pressed={n === i} onClick={() => pick(n)}>
             <svg viewBox="0 0 160 250" height="130" aria-hidden="true">
               <g transform="translate(60 244)" stroke="#1B3A9E" fill="none" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round">
                 <path d={k.body} />

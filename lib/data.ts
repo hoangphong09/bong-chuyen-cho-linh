@@ -237,6 +237,7 @@ export const situations: Situation[] = [
 // ---------------------------------------------------------------------------
 
 export type Skill = {
+  slug: string;
   name: string;
   body: string;
   arms: string;
@@ -253,6 +254,7 @@ export type Skill = {
 
 export const skills: Skill[] = [
   {
+    slug: "tu-the",
     name: "Tư thế chuẩn bị",
     body: "M8 -96 L-14 -58 L14 -38 L-2 -8 H10 M-14 -58 L-8 -32 L-32 -8 H-22",
     arms: "M8 -96 L24 -70 L44 -80",
@@ -268,6 +270,7 @@ export const skills: Skill[] = [
     home: "Nhờ một người chỉ tay trái, phải, trước, sau. Bước theo hướng đó mà vẫn giữ gối khuỵu, 30 giây mỗi lượt.",
   },
   {
+    slug: "dem-bong",
     name: "Đệm bóng",
     body: "M8 -96 L-14 -58 L14 -38 L-2 -8 H10 M-14 -58 L-8 -32 L-32 -8 H-22",
     arms: "M8 -96 L46 -66",
@@ -283,6 +286,7 @@ export const skills: Skill[] = [
     home: "Tự tung bóng nhẹ rồi đệm lên cao ngang đầu. Thử giữ được 5 quả liên tiếp.",
   },
   {
+    slug: "chuyen-bong",
     name: "Chuyền bóng",
     body: "M0 -114 L-4 -70 L8 -38 L2 -8 H14 M-4 -70 L-12 -38 L-20 -8 H-10",
     arms: "M0 -114 L28 -130 L16 -160",
@@ -298,6 +302,7 @@ export const skills: Skill[] = [
     home: "Nằm ngửa, chuyền bóng thẳng lên khoảng nửa mét rồi đón lại bằng đầu ngón tay.",
   },
   {
+    slug: "phat-bong",
     name: "Phát bóng",
     body: "M0 -114 L-4 -70 L8 -38 L2 -8 H14 M-4 -70 L-12 -38 L-20 -8 H-10",
     arms: "M0 -112 L10 -82 L38 -68 M0 -112 L-20 -92 L-28 -74",
@@ -313,6 +318,7 @@ export const skills: Skill[] = [
     home: "Đứng cách tường 4 mét và phát vào tường. Trúng đều thì lùi thêm một bước.",
   },
   {
+    slug: "dap-bong",
     name: "Đập bóng",
     body: "M-2 -142 L-10 -98 L-4 -68 L-28 -50 M-10 -98 L8 -68 L-8 -40",
     arms: "M-2 -142 L-14 -176 L18 -200 M-2 -142 L26 -134 L38 -116",
@@ -328,6 +334,7 @@ export const skills: Skill[] = [
     home: "Tập chạy đà ba bước không có bóng. Sau đó đứng tại chỗ đập bóng xuống đất cho nảy vào tường.",
   },
   {
+    slug: "chan-bong",
     name: "Chắn bóng",
     body: "M-2 -142 L-10 -98 L-4 -68 L-28 -50 M-10 -98 L8 -68 L-8 -40",
     arms: "M-2 -142 L14 -176 L22 -212 M-2 -142 L4 -180 L10 -214",

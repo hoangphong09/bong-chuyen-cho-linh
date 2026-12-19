@@ -1,18 +1,15 @@
 import Link from "next/link";
-import RallyAnimation from "@/components/RallyAnimation";
+import CharacterSelect from "@/components/CharacterSelect";
+import PositionShowcase from "@/components/PositionShowcase";
 
 export default function Home() {
   return (
     <div className="home">
-      <header className="hero">
-        <h1>Linh ơi, bóng chuyền chỉ có ba chạm thôi!</h1>
-        <p>
-          Đỡ bóng lên, chuyền cho đồng đội, rồi đập sang sân bên kia. Hiểu ba chạm này là Linh đã
-          theo dõi được một trận đấu.
-        </p>
-      </header>
-
-      <RallyAnimation />
+      {/* Hai section dùng chung một nền để liền mạch */}
+      <div className="home-stage">
+        <CharacterSelect />
+        <PositionShowcase />
+      </div>
 
       <main className="choose">
         <h2>Linh muốn xem gì trước?</h2>
