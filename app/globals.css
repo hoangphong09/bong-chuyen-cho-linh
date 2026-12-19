@@ -556,7 +556,6 @@ p { margin: 0; }
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.char-info-kicker { font-size: 15px; opacity: .85; }
 .char-info-skill { font-family: var(--display); font-size: clamp(26px, 3vw, 36px); line-height: 1.25; color: var(--yellow); }
 .char-info-desc { max-width: 60ch; font-size: 17px; }
 .char-cta { margin-top: 12px; display: inline-flex; align-items: center; text-decoration: none; background: var(--yellow); border-color: var(--yellow); }
