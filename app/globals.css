@@ -36,34 +36,67 @@ p { margin: 0; }
 
 /* ---------- Menu chính ---------- */
 .site-nav {
+  --nav-h: 76px;
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  padding: 16px var(--pad-x);
-  background: var(--blue);
+  min-height: var(--nav-h);
+  padding: 12px var(--pad-x);
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 22px),
+    var(--navy);
+}
+/* Trang chủ: nằm đè lên nền Hero, trong suốt để hai phần liền một mảng */
+.site-nav.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
 }
 .site-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--display);
   font-size: 19px;
   color: var(--yellow);
   text-decoration: none;
   padding: 8px 0;
 }
-.site-nav .links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.site-nav .brand:hover { color: var(--yellow); }
+.brand-ball { width: 28px; height: 28px; flex: none; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.site-nav .brand:hover .brand-ball { transform: rotate(160deg); }
+.site-nav .links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .site-nav .links a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 16px;
   color: var(--white);
-  font-weight: 500;
-  text-decoration: none;
-  text-underline-offset: 8px;
-  padding: 9px 0;
-}
-.site-nav .links a[aria-current="page"] {
-  color: var(--yellow);
   font-weight: 700;
-  text-decoration: underline 3px;
+  text-decoration: none;
+  isolation: isolate;
 }
+/* Nhãn vàng nghiêng, cùng kiểu với nhãn kỹ năng trên thẻ nhân vật */
+.site-nav .links a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--yellow);
+  transform: skewX(-12deg) scaleX(0);
+  transform-origin: left;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1);
+}
+.site-nav .links a span { display: inline-block; }
+.site-nav .links a:hover,
+.site-nav .links a[aria-current="page"] { color: var(--navy); }
+.site-nav .links a:hover::before,
+.site-nav .links a[aria-current="page"]::before { transform: skewX(-12deg) scaleX(1); }
 .site-nav a:focus-visible { outline-color: var(--yellow); }
 
 /* ---------- Đầu trang con ---------- */
@@ -382,7 +415,7 @@ p { margin: 0; }
   grid-template-columns: 1fr;
   gap: 28px;
   align-items: center;
-  padding: 48px var(--pad-x) 48px;
+  padding: calc(76px + 40px) var(--pad-x) 48px;
   background: var(--navy);
   color: var(--white);
   isolation: isolate;
@@ -523,7 +556,7 @@ p { margin: 0; }
   .char-select {
     grid-template-columns: minmax(300px, 0.85fr) 2fr;
     gap: 40px;
-    min-height: min(720px, calc(100vh - 78px));
+    min-height: min(800px, 100vh);
   }
   .char-title { font-size: clamp(32px, 3.4vw, 52px); }
   .char-info { min-height: 260px; margin-top: 28px; }
@@ -554,6 +587,9 @@ p { margin: 0; }
 .rally-intro p { flex: 0 1 380px; font-size: 18px; }
 
 @media (max-width: 640px) {
+  .site-nav .brand { font-size: 16px; }
+  .site-nav .links a { padding: 6px 12px; font-size: 15px; }
+  .char-select { padding-top: calc(116px + 24px); }
   .char-row { height: 300px; }
   .char-card { --skew: 10%; }
   .char-card.on { flex-grow: 3.2; }
