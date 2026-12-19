@@ -1,10 +1,12 @@
 import Link from "next/link";
 import CharacterSelect from "@/components/CharacterSelect";
 import PositionShowcase from "@/components/PositionShowcase";
+import WelcomeGate from "@/components/WelcomeGate";
 
 export default function Home() {
   return (
     <div className="home">
+      <WelcomeGate />
       {/* Hai section dùng chung một nền để liền mạch */}
       <div className="home-stage">
         <CharacterSelect />
