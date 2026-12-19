@@ -1,11 +1,14 @@
 import Link from "next/link";
+import CharacterSelect from "@/components/CharacterSelect";
 import RallyAnimation from "@/components/RallyAnimation";
 
 export default function Home() {
   return (
     <div className="home">
-      <header className="hero">
-        <h1>Linh ơi, bóng chuyền chỉ có ba chạm thôi!</h1>
+      <CharacterSelect />
+
+      <header className="rally-intro">
+        <h2>Bóng chuyền chỉ có ba chạm thôi!</h2>
         <p>
           Đỡ bóng lên, chuyền cho đồng đội, rồi đập sang sân bên kia. Hiểu ba chạm này là Linh đã
           theo dõi được một trận đấu.
