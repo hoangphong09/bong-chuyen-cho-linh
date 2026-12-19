@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent } from "react";
 
 // Màn chào ở lần đầu vào trang chủ.
 // Script trong app/layout.tsx thêm class "show-welcome" vào <html> trước khi trang hiện,
 // nên màn này không nhấp nháy. Thêm ?welcome vào đường dẫn để xem lại.
+// Chọn "Mình là lính mới" thì section Luật chơi hiện ở đầu trang chủ (class "rules-first").
 export const WELCOME_KEY = "bcl-welcome-seen";
 
 // Ảnh nằm trong public/characters/; màu là màu chính của đội.
@@ -46,7 +46,6 @@ const getPicks = () => (clientPicks ??= pickTwo());
 const getNoPicks = () => null;
 
 export default function WelcomeGate() {
-  const router = useRouter();
   // null khi dựng sẵn trang; trên trình duyệt là hai nhân vật ngẫu nhiên.
   const picks = useSyncExternalStore(noop, getPicks, getNoPicks);
   const [chosen, setChosen] = useState<ChoiceKey | null>(null);
@@ -70,12 +69,11 @@ export default function WelcomeGate() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     timer.current = window.setTimeout(
       () => {
-        if (key === "new") {
-          router.push("/luat-choi");
-        } else {
-          html.classList.add("welcome-leaving");
-          timer.current = window.setTimeout(() => html.classList.remove("show-welcome", "welcome-leaving"), still ? 0 : 750);
-        }
+        // Lính mới: section Luật chơi hiện ở đầu trang chủ.
+        html.classList.toggle("rules-first", key === "new");
+        window.scrollTo(0, 0);
+        html.classList.add("welcome-leaving");
+        timer.current = window.setTimeout(() => html.classList.remove("show-welcome", "welcome-leaving"), still ? 0 : 750);
       },
       still ? 0 : 650,
     );
@@ -147,7 +145,6 @@ export default function WelcomeGate() {
         </div>
       </div>
 
-      <span className="welcome-wipe" aria-hidden="true" />
     </div>
   );
 }

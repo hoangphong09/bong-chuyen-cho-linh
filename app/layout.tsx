@@ -16,7 +16,8 @@ const display = Dela_Gothic_One({
 });
 
 // Lần đầu vào trang chủ (hoặc có ?welcome trên đường dẫn): hiện màn chào trước khi trang hiện ra.
-const WELCOME_SCRIPT = `try{var s=location.search.indexOf("welcome")>-1;if(location.pathname==="/"&&(s||!localStorage.getItem("bcl-welcome-seen")))document.documentElement.classList.add("show-welcome")}catch(e){}`;
+// Người đã chọn "Mình là lính mới": section Luật chơi hiện ở đầu trang chủ.
+const WELCOME_SCRIPT = `try{var h=document.documentElement,v=localStorage.getItem("bcl-welcome-seen");if(v==="new")h.classList.add("rules-first");if(location.pathname==="/"&&(location.search.indexOf("welcome")>-1||!v))h.classList.add("show-welcome")}catch(e){}`;
 
 export const metadata: Metadata = {
   title: {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RotationTrainer from "@/components/RotationTrainer";
+import RulesShowcase from "@/components/RulesShowcase";
 import Video from "@/components/Video";
 
 export const metadata: Metadata = { title: "Luật chơi" };
@@ -31,8 +32,11 @@ const faults = [
 export default function LuatChoi() {
   return (
     <>
-      <header className="page-header yellow">
-        <h1>Luật chơi</h1>
+      <div className="home-stage">
+        <RulesShowcase page />
+      </div>
+      <header className="page-header yellow rules-detail-head">
+        <h2>Chi tiết luật chơi</h2>
         <p>
           Đọc phần Tính điểm và Ba lần chạm bóng là đủ để xem trận đầu tiên. Phần còn lại để dành
           khi Linh tò mò.
