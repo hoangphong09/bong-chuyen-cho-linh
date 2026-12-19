@@ -10,7 +10,6 @@ type Position = {
   id: string;
   zone: number;
   name: string;
-  en: string;
   image: string;
   color: string;
   x: number;
@@ -25,7 +24,6 @@ const POSITIONS: Position[] = [
     id: "oh-front",
     zone: 4,
     name: "Chủ công hàng trên",
-    en: "Outside hitter",
     image: "yamamoto",
     color: "#D93A43",
     x: 18,
@@ -38,7 +36,6 @@ const POSITIONS: Position[] = [
     id: "mb",
     zone: 3,
     name: "Chắn giữa",
-    en: "Middle blocker",
     image: "tendo",
     color: "#8E3F7E",
     x: 50,
@@ -51,7 +48,6 @@ const POSITIONS: Position[] = [
     id: "opp",
     zone: 2,
     name: "Đối chuyền",
-    en: "Opposite",
     image: "ushijima",
     color: "#8E3F7E",
     x: 82,
@@ -64,7 +60,6 @@ const POSITIONS: Position[] = [
     id: "libero",
     zone: 5,
     name: "Libero",
-    en: "Libero",
     image: "yaku",
     color: "#D93A43",
     x: 18,
@@ -77,7 +72,6 @@ const POSITIONS: Position[] = [
     id: "oh-back",
     zone: 6,
     name: "Chủ công hàng dưới",
-    en: "Outside hitter (hàng sau)",
     image: "iwaizumi",
     color: "#5CC3B0",
     x: 50,
@@ -90,7 +84,6 @@ const POSITIONS: Position[] = [
     id: "setter",
     zone: 1,
     name: "Chuyền hai",
-    en: "Setter",
     image: "oikawa",
     color: "#5CC3B0",
     x: 82,
@@ -148,13 +141,12 @@ export default function PositionShowcase() {
             {p.zone}
           </span>
           <span className="pos-card-figure">
-            <Image src={`/characters/${p.image}.webp`} alt="" fill sizes="(max-width: 900px) 60vw, 25vw" className="pos-card-img" />
+            <Image src={`/characters/${p.image}.webp`} alt="" fill sizes="(max-width: 900px) 80vw, 35vw" className="pos-card-img" />
           </span>
         </div>
         <div key={`${p.id}-text`} className="pos-info">
           <p className="pos-info-zone">Vị trí số {p.zone}</p>
           <h3 className="pos-info-name">{p.name}</h3>
-          <p className="pos-info-en">Tiếng Anh: {p.en}</p>
           <p className="pos-info-role">{p.role}</p>
           <h4>Nhiệm vụ</h4>
           <ul>

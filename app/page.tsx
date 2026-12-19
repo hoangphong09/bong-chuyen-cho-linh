@@ -5,9 +5,11 @@ import PositionShowcase from "@/components/PositionShowcase";
 export default function Home() {
   return (
     <div className="home">
-      <CharacterSelect />
-
-      <PositionShowcase />
+      {/* Hai section dùng chung một nền để liền mạch */}
+      <div className="home-stage">
+        <CharacterSelect />
+        <PositionShowcase />
+      </div>
 
       <main className="choose">
         <h2>Linh muốn xem gì trước?</h2>
