@@ -769,10 +769,14 @@ p { margin: 0; }
   transform: skewX(-12deg);
   transition: background .3s;
 }
-.pos-court:hover .pos-marker:not(.on) { opacity: .7; }
+.pos-court:hover .pos-marker:not(.on):not(.twin) { opacity: .7; }
 .pos-marker.on { transform: translate(-50%, -50%) scale(1.12); z-index: 2; }
 .pos-marker.on .pos-zone { background: var(--yellow); box-shadow: 0 0 0 6px var(--c); }
 .pos-marker.on .pos-label { background: var(--yellow); }
+/* Ô cùng vai trò với ô đang chọn (hai chủ công) */
+.pos-court .pos-marker.twin { opacity: 1; }
+.pos-marker.twin .pos-zone { background: #FFF1B8; box-shadow: 0 0 0 4px var(--c); }
+.pos-marker.twin .pos-label { background: #FFF1B8; }
 .pos-marker:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
 
 /* Thẻ cầu thủ + thông tin */
