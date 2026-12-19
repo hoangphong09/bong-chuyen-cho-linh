@@ -110,9 +110,9 @@ export default function CharacterSelect() {
     <section className="char-select" aria-labelledby="char-title">
       <div className="char-bg" aria-hidden="true" />
       <div className="char-side">
-        <h1 id="char-title" className="char-title">
-          Hôm nay Linh muốn chơi bóng thế nào?
-        </h1>
+        <h2 id="char-title" className="char-title">
+          Linh muốn cải thiện kĩ năng nào đó?
+        </h2>
         {info}
       </div>
 

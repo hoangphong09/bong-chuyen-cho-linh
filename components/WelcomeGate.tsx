@@ -25,7 +25,7 @@ const CHARACTERS: { id: string; color: string }[] = [
 
 const CHOICES = [
   { key: "new", tag: "Lựa chọn 1", title: "Mình là lính mới", sub: "Bắt đầu từ luật chơi cơ bản" },
-  { key: "know", tag: "Lựa chọn 2", title: "Mình đã tìm hiểu cơ bản về bóng chuyền rồi", sub: "Vào thẳng phần chọn cách chơi" },
+  { key: "know", tag: "Lựa chọn 2", title: "Mình đã tìm hiểu cơ bản về bóng chuyền rồi", sub: "Vào thẳng phần vị trí và kỹ năng" },
 ] as const;
 
 type ChoiceKey = (typeof CHOICES)[number]["key"];

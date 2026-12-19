@@ -69,9 +69,9 @@ export default function PositionShowcase() {
       <div className="pos-bg" aria-hidden="true" />
 
       <div className="pos-left">
-        <h2 id="pos-title" className="pos-title">
+        <h1 id="pos-title" className="pos-title">
           Linh muốn chơi vị trí nào?
-        </h2>
+        </h1>
         <p className="pos-lead">
           Chọn vào các vị trí để xem kĩ hơn nha, đây là sơ đồ xuất phát cơ bản của một đội bóng đó.
         </p>

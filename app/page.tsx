@@ -9,8 +9,8 @@ export default function Home() {
       <WelcomeGate />
       {/* Hai section dùng chung một nền để liền mạch */}
       <div className="home-stage">
-        <CharacterSelect />
         <PositionShowcase />
+        <CharacterSelect />
       </div>
 
       <main className="choose">
