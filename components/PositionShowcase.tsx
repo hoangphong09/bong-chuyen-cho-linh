@@ -114,7 +114,7 @@ export default function PositionShowcase() {
           </span>
         </div>
         <div key={`${p.id}-text`} className="pos-info">
-          <p className="pos-info-zone">Vị trí số {p.zone}</p>
+          <p className="pos-info-zone">Vị trí</p>
           <h3 className="pos-info-name">{p.name}</h3>
           <p className="pos-info-role">{p.role}</p>
           <h4>Nhiệm vụ</h4>
